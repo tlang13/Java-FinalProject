@@ -35,6 +35,14 @@ public class Workshop {
 		this.capacity = capacity;
 	}
 
+	public Workshop(String title, String category, String presenter, int durationMinutes, int capacity) {
+		this.title = title;
+		this.category = category;
+		this.presenter = presenter;
+		this.durationMinutes = durationMinutes;
+		this.capacity = capacity;
+	}
+
 	public void updateWorkshop(String title, String category, String presenter, int durationMinutes, int capacity) {
 		this.title = title;
 		this.category = category;
