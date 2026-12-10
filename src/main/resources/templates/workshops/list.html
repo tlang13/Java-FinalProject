@@ -1,12 +1,10 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-    <head th:replace="~{fragments/layout :: head('Workshops')}">
-<!--        <meta charset="UTF-8">-->
-<!--        <title>Workshops</title>-->
+    <head>
+        <meta charset="UTF-8">
+        <title>Workshops</title>
     </head>
     <body>
-    <header th:replace="~{fragments/layout :: header}"></header>
-    <main>
         <h1>Workshops</h1>
         <p th:if="${#lists.isEmpty(workshops)}">No workshops found.</p>
         <table th:if="${!#lists.isEmpty(workshops)}" border="1" cellpadding="6" cellspacing="0">
@@ -15,10 +13,8 @@
                     <th>Title</th>
                     <th>Category</th>
                     <th>Presenter</th>
-                    <th>Starts</th>
                     <th>Duration (min)</th>
-                    <th>Seats left</th>
-                    <th></th>
+                    <th>Capacity</th>
                 </tr>
             </thead>
             <tbody>
@@ -26,20 +22,10 @@
                     <td th:text="${workshop.title}">Title</td>
                     <td th:text="${workshop.category}">Category</td>
                     <td th:text="${workshop.presenter}">Presenter</td>
-                    <td th:text="${#temporals.format(workshop.startTime, 'EEE MMM d, yyyy h:mm a')}">Date</td>
                     <td th:text="${workshop.durationMinutes}">60</td>
-                    <td>
-                        <strong th:if="${workshop.full}">Full</strong>
-                        <span th:unless="${workshop.full}"
-                              th:text="${workshop.seatsLeft} + ' of ' + ${workshop.capacity}">10 of 20</span>
-                    </td>
-                    <td><a th:href="@{/workshops/{id}(id=${workshop.id})}">View</a></td>
+                    <td th:text="${workshop.capacity}">20</td>
                 </tr>
             </tbody>
         </table>
-    </main>
-    <footer th:replace="~{fragments/layout :: footer}"></footer>
     </body>
 </html>
-
-

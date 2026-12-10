@@ -1,0 +1,7 @@
+/*Add this to the thymeleaf page/s:   <link rel="stylesheet" th:href="@{/css/style.css}">*/
+
+body{
+    background-color: lightblue;
+
+}
+
