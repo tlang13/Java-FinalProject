@@ -8,3 +8,4 @@ VALUES ('Essential GitHub', 'Collaboration Tools', 'David Jones', 60, 30),
        ('Python for Master Programmers', 'Programming Skills', 'George Jones', 75, 10),
        ('Database Design for Dummies', 'Backend Programming', 'Samuel Jefferson', 200, 8),
        ('Self-Care for Busy Professionals', 'Self-Help', 'Tim Carpenter', 45, 30);
+
