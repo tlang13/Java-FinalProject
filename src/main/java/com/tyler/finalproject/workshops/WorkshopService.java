@@ -19,7 +19,7 @@ public class WorkshopService {
 
 	@Transactional
 	public WorkshopResponse add(WorkshopRequest request) {
-		if (workshopRepository.existsByTitleIgnoreCaseAndPresenterIgnoreCase(request.title(),  request.presenter())) {
+		if (workshopRepository.existsByTitleIgnoreCaseAndPresenterIgnoreCase(request.title(), request.presenter())) {
 			throw new DuplicateWorkshopException(request.title(), request.presenter());
 		}
 

@@ -1,31 +1,63 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-    <head>
+    <head th:replace="~{fragments/layout :: head('Upcoming workshops')}">
         <meta charset="UTF-8">
-        <title>Workshops</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" th:href="@{/css/style.css}">
     </head>
     <body>
-        <h1>Workshops</h1>
-        <p th:if="${#lists.isEmpty(workshops)}">No workshops found.</p>
-        <table th:if="${!#lists.isEmpty(workshops)}" border="1" cellpadding="6" cellspacing="0">
-            <thead>
-                <tr>
-                    <th>Title</th>
-                    <th>Category</th>
-                    <th>Presenter</th>
-                    <th>Duration (min)</th>
-                    <th>Capacity</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr th:each="workshop : ${workshops}">
-                    <td th:text="${workshop.title}">Title</td>
-                    <td th:text="${workshop.category}">Category</td>
-                    <td th:text="${workshop.presenter}">Presenter</td>
-                    <td th:text="${workshop.durationMinutes}">60</td>
-                    <td th:text="${workshop.capacity}">20</td>
-                </tr>
-            </tbody>
-        </table>
+        <header th:replace="~{fragments/layout :: header}"></header>
+        <main class="container mt-4">
+            <h1>Upcoming workshops</h1>
+            <form th:action="@{/workshops}" method="get" style="display:flex; gap:10px; align-items:end; margin-bottom:16px;">
+                <div>
+                    <label for="category">Category</label><br>
+                    <input id="category" type="text" name="category" th:value="${category}">
+                </div>
+                <div>
+                    <label for="title">Title contains</label><br>
+                    <input id="title" type="text" name="title" th:value="${title}">
+                </div>
+                <div>
+                    <label for="presenter">Presenter</label><br>
+                    <input id="presenter" type="text" name="presenter" th:value="${presenter}">
+                </div>
+                <button type="submit">Filter</button>
+                <a th:href="@{/workshops}">Clear</a>
+            </form>
+            <p th:if="${#lists.isEmpty(workshops) and hasFilters}">No workshops match your filters.</p>
+            <p th:if="${#lists.isEmpty(workshops) and !hasFilters}">No upcoming workshops.</p>
+            <div table-responsive>
+                <table th:if="${!#lists.isEmpty(workshops)}" class="table table-striped table-hover" border="1" cellpadding="6" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Presenter</th>
+                            <th>Starts</th>
+                            <th>Length</th>
+                            <th>Seats left</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="w : ${workshops}">
+                            <td th:text="${w.title}">Title</td>
+                            <td th:text="${w.category}">Category</td>
+                            <td th:text="${w.presenter}">Presenter</td>
+                            <td th:text="${#temporals.format(w.startTime, 'MMM d, yyyy HH:mm')}">Date</td>
+                            <td th:text="${w.durationMinutes + ' min'}">60 min</td>
+                            <td>
+                                <span th:if="${w.seatsLeft <= 0}">Full</span>
+                                <span th:if="${w.seatsLeft > 0}" th:text="${w.seatsLeft}">10</span>
+                            </td>
+                            <td><a th:href="@{/workshops/{id}(id=${w.id})}">View</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+        <footer class="container mt-4" th:replace="~{fragments/layout :: footer}"></footer>
     </body>
 </html>

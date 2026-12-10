@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragments/layout :: head(${pageTitle})}"></head>
+    <body>
+        <header th:replace="~{fragments/layout :: header}"></header>
+        <main>
+            <h1 th:text="${pageTitle}">Workshop</h1>
+            <form th:action="@{${formAction}}" th:object="${workshopForm}" method="post">
+                <div style="margin-bottom:10px;">
+                    <label for="title">Title</label><br>
+                    <input id="title" type="text" th:field="*{title}">
+                    <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color:red;"></div>
+                </div>
+                <div style="margin-bottom:10px;">
+                    <label for="category">Category</label><br>
+                    <input id="category" type="text" th:field="*{category}">
+                    <div th:if="${#fields.hasErrors('category')}" th:errors="*{category}" style="color:red;"></div>
+                </div>
+                <div style="margin-bottom:10px;">
+                    <label for="presenter">Presenter</label><br>
+                    <input id="presenter" type="text" th:field="*{presenter}">
+                    <div th:if="${#fields.hasErrors('presenter')}" th:errors="*{presenter}" style="color:red;"></div>
+                </div>
+                <div style="margin-bottom:10px;">
+                    <label for="startTime">Start time</label><br>
+                    <input id="startTime" type="datetime-local" th:field="*{startTime}">
+                    <div th:if="${#fields.hasErrors('startTime')}" th:errors="*{startTime}" style="color:red;"></div>
+                </div>
+                <div style="margin-bottom:10px;">
+                    <label for="durationMinutes">Duration (minutes)</label><br>
+                    <input id="durationMinutes" type="number" th:field="*{durationMinutes}">
+                    <div th:if="${#fields.hasErrors('durationMinutes')}" th:errors="*{durationMinutes}" style="color:red;"></div>
+                </div>
+                <div style="margin-bottom:10px;">
+                    <label for="capacity">Capacity</label><br>
+                    <input id="capacity" type="number" th:field="*{capacity}">
+                    <div th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}" style="color:red;"></div>
+                </div>
+                <button type="submit" th:text="${submitLabel}">Save</button>
+                <a th:href="@{/admin/workshops}" style="margin-left:10px;">Cancel</a>
+            </form>
+        </main>
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </body>
+</html>

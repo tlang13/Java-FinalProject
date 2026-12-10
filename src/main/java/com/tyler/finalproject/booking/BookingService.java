@@ -1,4 +1,4 @@
-package com.tyler.finalproject.Booking;
+package com.tyler.finalproject.booking;
 
 import com.tyler.finalproject.error.WorkshopNotFoundException;
 import com.tyler.finalproject.user.AppUser;

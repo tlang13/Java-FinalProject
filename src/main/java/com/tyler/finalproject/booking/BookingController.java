@@ -1,12 +1,16 @@
-package com.tyler.finalproject.Booking;
+package com.tyler.finalproject.booking;
 
+import com.tyler.finalproject.error.WorkshopNotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -50,5 +54,11 @@ public class BookingController {
             flash.addFlashAttribute("errorMessage", ex.getMessage());
         }
         return "redirect:/bookings";
+    }
+
+    @ExceptionHandler(WorkshopNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public String handleNotFound() {
+        return "error/404";
     }
 }

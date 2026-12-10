@@ -1,7 +1,6 @@
 package com.tyler.finalproject.workshops;
 
-
-import com.tyler.finalproject.Booking.BookingRepository;
+import com.tyler.finalproject.booking.BookingRepository;
 import com.tyler.finalproject.error.WorkshopNotFoundException;
 import com.tyler.finalproject.user.AppUser;
 import com.tyler.finalproject.user.AppUserRepository;
@@ -28,10 +27,14 @@ public class StudentWorkshopService {
         this.appUserRepository = appUserRepository;
     }
 
-    public List<WorkshopListItem> findUpcoming() {
-        return workshopRepository.findByStartTimeAfterOrderByStartTimeAsc(LocalDateTime.now())
+    public List<WorkshopRow> findUpcomingWorkshops(String category, String title, String presenter) {
+        String cat = normalize(category);
+        String ttl = normalize(title);
+        String pres = normalize(presenter);
+
+        return workshopRepository.findUpcomingFiltered(LocalDateTime.now(), cat, ttl, pres)
                 .stream()
-                .map(this::toListItem)
+                .map(this::toRow)
                 .toList();
     }
 
@@ -59,16 +62,26 @@ public class StudentWorkshopService {
                 workshop.getCapacity(), seatsLeft, status);
     }
 
-    private WorkshopListItem toListItem(Workshop workshop) {
+    private WorkshopRow toRow(Workshop workshop) {
         int seatsLeft = seatsLeft(workshop);
-
-        return new WorkshopListItem(workshop.getId(), workshop.getTitle(),
-                workshop.getCategory(), workshop.getPresenter(), workshop.getStartTime(),
-                workshop.getDurationMinutes(), workshop.getCapacity(),
-                seatsLeft, seatsLeft <= 0);
+        return new WorkshopRow(
+                workshop.getId(),
+                workshop.getTitle(),
+                workshop.getCategory(),
+                workshop.getPresenter(),
+                workshop.getStartTime(),
+                workshop.getDurationMinutes(),
+                workshop.getCapacity(),
+                seatsLeft,
+                seatsLeft <= 0
+        );
     }
 
     private int seatsLeft(Workshop workshop) {
         return workshop.getCapacity() - (int) bookingRepository.countByWorkshop_Id(workshop.getId());
+    }
+
+    private String normalize(String value) {
+        return (value == null || value.isBlank()) ? null : value.trim();
     }
 }

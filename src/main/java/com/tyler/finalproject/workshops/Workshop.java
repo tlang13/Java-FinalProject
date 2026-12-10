@@ -29,9 +29,6 @@ public class Workshop {
 	@Column(name = "start_time", nullable = false)
 	private LocalDateTime startTime;
 
-	public LocalDateTime getStartTime() { return startTime; }
-	public void setStartTime(LocalDateTime startTime) { this.startTime = startTime; }
-
 	public Workshop() {}
 
 	public Workshop(Long id, String title, String category, String presenter, int durationMinutes, int capacity) {
@@ -51,12 +48,30 @@ public class Workshop {
 		this.capacity = capacity;
 	}
 
+	public Workshop(String title, String category, String presenter, int durationMinutes, int capacity, LocalDateTime startTime) {
+		this.title = title;
+		this.category = category;
+		this.presenter = presenter;
+		this.durationMinutes = durationMinutes;
+		this.capacity = capacity;
+		this.startTime = startTime;
+	}
+
 	public void updateWorkshop(String title, String category, String presenter, int durationMinutes, int capacity) {
 		this.title = title;
 		this.category = category;
 		this.presenter = presenter;
 		this.durationMinutes = durationMinutes;
 		this.capacity = capacity;
+	}
+
+	public void updateWorkshop(String title, String category, String presenter, int durationMinutes, int capacity, LocalDateTime startTime) {
+		this.title = title;
+		this.category = category;
+		this.presenter = presenter;
+		this.durationMinutes = durationMinutes;
+		this.capacity = capacity;
+		this.startTime = startTime;
 	}
 
 	public Long getId() {
@@ -105,5 +120,13 @@ public class Workshop {
 
 	public void setCapacity(int capacity) {
 		this.capacity = capacity;
+	}
+
+	public LocalDateTime getStartTime() {
+		return startTime;
+	}
+
+	public void setStartTime(LocalDateTime startTime) {
+		this.startTime = startTime;
 	}
 }

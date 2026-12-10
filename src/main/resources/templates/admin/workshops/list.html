@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Manage workshops')}"></head>
+    <body>
+        <header th:replace="~{fragments/layout :: header}"></header>
+        <main>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h1>Manage workshops</h1>
+                <a th:href="@{/admin/workshops/new}">New workshop</a>
+            </div>
+            <p th:if="${#lists.isEmpty(workshops)}">No workshops found.</p>
+            <table th:if="${!#lists.isEmpty(workshops)}" border="1" cellpadding="6" cellspacing="0" width="100%">
+                <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Starts</th>
+                    <th>Capacity</th>
+                    <th>Booked</th>
+                    <th>Seats left</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="w : ${workshops}">
+                    <td th:text="${w.title}">Title</td>
+                    <td th:text="${#temporals.format(w.startTime, 'MMM d, yyyy HH:mm')}">Date</td>
+                    <td th:text="${w.capacity}">20</td>
+                    <td th:text="${w.bookingCount}">0</td>
+                    <td th:text="${w.seatsLeft}">20</td>
+                    <td style="display:flex; gap:10px; align-items:center;">
+                        <a th:href="@{/admin/workshops/{id}/edit(id=${w.id})}">Edit</a>
+                        <a th:href="@{/admin/workshops/{id}/registrations(id=${w.id})}">Registrations</a>
+                        <form th:action="@{/admin/workshops/{id}/delete(id=${w.id})}" method="post"
+                              onsubmit="return confirm('Delete this workshop?');" style="display:inline;">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </main>
+
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </body>
+</html>
