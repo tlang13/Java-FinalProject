@@ -1,31 +1,52 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-    <head>
-        <meta charset="UTF-8">
-        <title>Workshops</title>
-    </head>
-    <body>
-        <h1>Workshops</h1>
-        <p th:if="${#lists.isEmpty(workshops)}">No workshops found.</p>
-        <table th:if="${!#lists.isEmpty(workshops)}" border="1" cellpadding="6" cellspacing="0">
-            <thead>
-                <tr>
-                    <th>Title</th>
-                    <th>Category</th>
-                    <th>Presenter</th>
-                    <th>Duration (min)</th>
-                    <th>Capacity</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr th:each="workshop : ${workshops}">
-                    <td th:text="${workshop.title}">Title</td>
-                    <td th:text="${workshop.category}">Category</td>
-                    <td th:text="${workshop.presenter}">Presenter</td>
-                    <td th:text="${workshop.durationMinutes}">60</td>
-                    <td th:text="${workshop.capacity}">20</td>
-                </tr>
-            </tbody>
-        </table>
-    </body>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Workshops</title>
+</head>
+
+
+<body>
+
+    <header th:replace="~{fragments/layout :: header}">
+    </header>
+
+<main class="container mt-4">
+<h1>Workshops</h1>
+
+<p th:if="${#lists.isEmpty(workshops)}">No workshops found.</p>
+
+<div table-responsive >
+    <caption>List of Workshops</caption>
+<table th:if="${!#lists.isEmpty(workshops)}" class="table table-striped table-hover" border="1" cellpadding="6" cellspacing="0" >
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Presenter</th>
+        <th>Duration (min)</th>
+        <th>Capacity</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="workshop : ${workshops}">
+        <td th:text="${workshop.title}">Title</td>
+        <td th:text="${workshop.category}">Category</td>
+        <td th:text="${workshop.presenter}">Presenter</td>
+        <td th:text="${workshop.durationMinutes}">60</td>
+        <td th:text="${workshop.capacity}">20</td>
+    </tr>
+    </tbody>
+</table>
+</div>
+
+
+</main>
+<footer class="container mt-4">
+
+</footer>
+</body>
 </html>
