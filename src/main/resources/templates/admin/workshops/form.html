@@ -1,9 +1,14 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-    <head th:replace="~{fragments/layout :: head(${pageTitle})}"></head>
+    <head th:replace="~{fragments/layout :: head(${pageTitle})}">
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" th:href="@{/css/style.css}">
+    </head>
     <body>
         <header th:replace="~{fragments/layout :: header}"></header>
-        <main>
+        <main class="container mt-4">
+            <div class="circle-form">
             <h1 th:text="${pageTitle}">Workshop</h1>
             <form th:action="@{${formAction}}" th:object="${workshopForm}" method="post">
                 <div style="margin-bottom:10px;">
@@ -36,9 +41,10 @@
                     <input id="capacity" type="number" th:field="*{capacity}">
                     <div th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}" style="color:red;"></div>
                 </div>
-                <button type="submit" th:text="${submitLabel}">Save</button>
-                <a th:href="@{/admin/workshops}" style="margin-left:10px;">Cancel</a>
+                <button class="btn btn-primary" type="submit" th:text="${submitLabel}">Save</button>
+                <a class="btn btn-primary nav-button" th:href="@{/admin/workshops}" style="margin-top:10px;">Cancel</a>
             </form>
+            </div>
         </main>
         <footer th:replace="~{fragments/layout :: footer}"></footer>
     </body>

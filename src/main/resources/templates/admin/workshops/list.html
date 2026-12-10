@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Manage workshops')}"></head>
+<head th:replace="~{fragments/layout :: head('Manage workshops')}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
     <body>
         <header th:replace="~{fragments/layout :: header}"></header>
-        <main>
+        <main class="container mt-4">
+            <div class="workshop-card">
             <div style="display:flex; justify-content:space-between; align-items:center;">
+
                 <h1>Manage workshops</h1>
-                <a th:href="@{/admin/workshops/new}">New workshop</a>
+                <a class="btn btn-primary nav-button" th:href="@{/admin/workshops/new}">New workshop</a>
             </div>
             <p th:if="${#lists.isEmpty(workshops)}">No workshops found.</p>
-            <table th:if="${!#lists.isEmpty(workshops)}" border="1" cellpadding="6" cellspacing="0" width="100%">
+            <table th:if="${!#lists.isEmpty(workshops)}">
                 <thead>
                 <tr>
                     <th>Title</th>
@@ -28,16 +33,17 @@
                     <td th:text="${w.bookingCount}">0</td>
                     <td th:text="${w.seatsLeft}">20</td>
                     <td style="display:flex; gap:10px; align-items:center;">
-                        <a th:href="@{/admin/workshops/{id}/edit(id=${w.id})}">Edit</a>
-                        <a th:href="@{/admin/workshops/{id}/registrations(id=${w.id})}">Registrations</a>
+                        <a class="btn btn-primary nav-button"th:href="@{/admin/workshops/{id}/edit(id=${w.id})}">Edit</a>
+                        <a class="btn btn-primary nav-button" th:href="@{/admin/workshops/{id}/registrations(id=${w.id})}">Registrations</a>
                         <form th:action="@{/admin/workshops/{id}/delete(id=${w.id})}" method="post"
                               onsubmit="return confirm('Delete this workshop?');" style="display:inline;">
-                            <button type="submit">Delete</button>
+                            <button class="btn btn-primary "  type="submit">Delete</button>
                         </form>
                     </td>
                 </tr>
                 </tbody>
             </table>
+            </div>
         </main>
 
         <footer th:replace="~{fragments/layout :: footer}"></footer>

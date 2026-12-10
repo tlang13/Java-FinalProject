@@ -8,11 +8,12 @@
         <header th:replace="~{fragments/layout :: header}"></header>
 
         <main class="container mt-4">
+            <div class="circle-form">
             <h1>Create a student account</h1>
 
             <div th:if="${signupSuccess}" style="padding:8px; border:1px solid green; margin-bottom:12px;">
                 <span th:text="${signupSuccess}"></span>
-                <a th:href="@{/login}">Log in</a>
+                <a class="btn btn-primary nav-button" th:href="@{/login}">Log in</a>
             </div>
 
             <form th:action="@{/signup}" th:object="${signupForm}" method="post">
@@ -40,8 +41,9 @@
                     <div th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}" style="color:red;"></div>
                 </div>
 
-                <button type="submit">Create account</button>
+                <button class="btn btn-primary" type="submit">Create account</button>
             </form>
+            </div>
         </main>
 
         <footer th:replace="~{fragments/layout :: footer}" class="container mt-4"></footer>

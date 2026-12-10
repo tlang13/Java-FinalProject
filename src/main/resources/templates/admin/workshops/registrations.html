@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-    <head th:replace="~{fragments/layout :: head('Registrations')}"></head>
+    <head th:replace="~{fragments/layout :: head('Registrations')}">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" th:href="@{/css/style.css}">
+    </head>
     <body>
         <header th:replace="~{fragments/layout :: header}"></header>
-        <main>
-            <p><a th:href="@{/admin/workshops}">Back to workshops</a></p>
+        <main class="container mt-4">
+            <p><a class="btn btn-primary nav-button" th:href="@{/admin/workshops}">Back to workshops</a></p>
             <h1 th:text="'Registrations: ' + ${workshop.title}">Registrations</h1>
             <p>
                 <span th:text="${#temporals.format(workshop.startTime, 'MMM d, yyyy HH:mm')}">Date</span>.
@@ -30,7 +33,7 @@
                         <td>
                             <form th:action="@{/admin/bookings/{id}/remove(id=${r.bookingId})}" method="post"
                                   onsubmit="return confirm('Remove this student registration?');" style="display:inline;">
-                                <button type="submit">Remove</button>
+                                <button class="btn btn-primary" type="submit">Remove</button>
                             </form>
                         </td>
                     </tr>

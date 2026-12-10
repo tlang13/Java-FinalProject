@@ -1,10 +1,14 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Workshop details')}"></head>
+<head th:replace="~{fragments/layout :: head('Workshop details')}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
 <body>
 <header th:replace="~{fragments/layout :: header}"></header>
 
 <main>
+    <div class="workshop-card">
     <p><a th:href="@{/workshops}">Back to workshops</a></p>
 
     <h1 th:text="${workshop.title}">Title</h1>
@@ -17,17 +21,18 @@
 
     <div th:if="${workshop.bookingStatus == 'OPEN'}">
         <form th:action="@{/workshops/{id}/book(id=${workshop.id})}" method="post">
-            <button type="submit">Book a seat</button>
+            <button class="btn-primary" type="submit">Book a seat</button>
         </form>
     </div>
     <p th:if="${workshop.bookingStatus == 'FULL'}">This workshop is full.</p>
     <p th:if="${workshop.bookingStatus == 'BOOKED'}">
         You have already booked this workshop.
-        <a th:href="@{/bookings}">View my bookings</a>
+        <a class="btn btn-primary nav-button" th:href="@{/bookings}">View my bookings</a>
     </p>
     <p th:if="${workshop.bookingStatus == 'STARTED'}">
         <strong>Registration closed.</strong> This workshop has started.
     </p>
+    </div>
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>

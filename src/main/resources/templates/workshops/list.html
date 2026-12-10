@@ -8,6 +8,7 @@
     <body>
         <header th:replace="~{fragments/layout :: header}"></header>
         <main class="container mt-4">
+            <div class="workshop-card">
             <h1>Upcoming workshops</h1>
             <form th:action="@{/workshops}" method="get" style="display:flex; gap:10px; align-items:end; margin-bottom:16px;">
                 <div>
@@ -22,13 +23,13 @@
                     <label for="presenter">Presenter</label><br>
                     <input id="presenter" type="text" name="presenter" th:value="${presenter}">
                 </div>
-                <button type="submit">Filter</button>
-                <a th:href="@{/workshops}">Clear</a>
+                <button class="btn-primary" type="submit">Filter</button>
+                <a class="btn btn-primary nav-button" th:href="@{/workshops}">Clear</a>
             </form>
             <p th:if="${#lists.isEmpty(workshops) and hasFilters}">No workshops match your filters.</p>
             <p th:if="${#lists.isEmpty(workshops) and !hasFilters}">No upcoming workshops.</p>
-            <div table-responsive>
-                <table th:if="${!#lists.isEmpty(workshops)}" class="table table-striped table-hover" border="1" cellpadding="6" cellspacing="0">
+            <div class="table-responsive">
+                <table th:if="${!#lists.isEmpty(workshops)}" class="table table-striped table-hover">
                     <thead>
                         <tr>
                             <th>Title</th>
@@ -51,13 +52,13 @@
                                 <span th:if="${w.seatsLeft <= 0}">Full</span>
                                 <span th:if="${w.seatsLeft > 0}" th:text="${w.seatsLeft}">10</span>
                             </td>
-                            <td><a th:href="@{/workshops/{id}(id=${w.id})}">View</a></td>
+                            <td><a class="btn btn-primary nav-button" th:href="@{/workshops/{id}(id=${w.id})}">View</a></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-
+            </div>
         </main>
-        <footer class="container mt-4" th:replace="~{fragments/layout :: footer}"></footer>
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
     </body>
 </html>
