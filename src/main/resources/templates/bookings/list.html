@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My bookings')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main>
+    <h1>My bookings</h1>
+
+    <p th:if="${#lists.isEmpty(bookings)}">
+        You have no bookings yet. <a th:href="@{/workshops}">Browse workshops</a>
+    </p>
+
+    <table th:if="${!#lists.isEmpty(bookings)}" border="1" cellpadding="6" cellspacing="0">
+        <thead>
+        <tr>
+            <th>Workshop</th>
+            <th>Presenter</th>
+            <th>Starts</th>
+            <th>Booked on</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="booking : ${bookings}">
+            <td th:text="${booking.title}">Title</td>
+            <td th:text="${booking.presenter}">Presenter</td>
+            <td th:text="${#temporals.format(booking.startTime, 'EEE MMM d, yyyy h:mm a')}">Date</td>
+            <td th:text="${#temporals.format(booking.bookedAt, 'MMM d, yyyy h:mm a')}">Date</td>
+            <td>
+                <span th:if="${booking.started}">Started</span>
+                <form th:unless="${booking.started}"
+                      th:action="@{/bookings/{id}/cancel(id=${booking.id})}" method="post">
+                    <button type="submit">Cancel</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

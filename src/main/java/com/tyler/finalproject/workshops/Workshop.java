@@ -2,6 +2,8 @@ package com.tyler.finalproject.workshops;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "workshop")
 public class Workshop {
@@ -23,6 +25,12 @@ public class Workshop {
 
 	@Column(nullable = false)
 	private int capacity;
+
+	@Column(name = "start_time", nullable = false)
+	private LocalDateTime startTime;
+
+	public LocalDateTime getStartTime() { return startTime; }
+	public void setStartTime(LocalDateTime startTime) { this.startTime = startTime; }
 
 	public Workshop() {}
 
