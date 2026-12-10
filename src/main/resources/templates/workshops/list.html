@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Workshops</title>
+</head>
+<body>
+<h1>Workshops</h1>
+
+<p th:if="${#lists.isEmpty(workshops)}">No workshops found.</p>
+
+<table th:if="${!#lists.isEmpty(workshops)}" border="1" cellpadding="6" cellspacing="0">
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Presenter</th>
+        <th>Duration (min)</th>
+        <th>Capacity</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="workshop : ${workshops}">
+        <td th:text="${workshop.title}">Title</td>
+        <td th:text="${workshop.category}">Category</td>
+        <td th:text="${workshop.presenter}">Presenter</td>
+        <td th:text="${workshop.durationMinutes}">60</td>
+        <td th:text="${workshop.capacity}">20</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

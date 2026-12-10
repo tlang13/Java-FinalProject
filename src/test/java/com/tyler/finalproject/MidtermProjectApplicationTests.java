@@ -1,4 +1,4 @@
-package com.tyler.midtermproject;
+package com.tyler.finalproject;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
