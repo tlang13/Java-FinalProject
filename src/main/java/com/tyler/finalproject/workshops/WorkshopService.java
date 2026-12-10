@@ -1,4 +1,4 @@
-package com.tyler.finalproject;
+package com.tyler.finalproject.workshops;
 
 import com.tyler.finalproject.error.DuplicateWorkshopException;
 import com.tyler.finalproject.error.WorkshopNotFoundException;

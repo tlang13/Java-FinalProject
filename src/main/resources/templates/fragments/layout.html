@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head th:fragment="head(title)">
+        <meta charset="UTF-8">
+        <title th:text="${title}">Campus Workshops</title>
+    </head>
+    <body>
+        <header th:fragment="header">
+            <nav style="display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid #ccc; margin-bottom:20px;">
+                <a th:href="@{/}"><strong>Campus Workshops</strong></a>
+                <div style="display:flex; gap:14px; align-items:center;">
+                    <!-- Logged out -->
+                    <span sec:authorize="isAnonymous()">
+                        <a th:href="@{/login}">Log in</a>
+                        <a th:href="@{/signup}">Sign up</a>
+                    </span>
+
+                    <!-- Student -->
+                    <span sec:authorize="hasRole('STUDENT')">
+                        <a th:href="@{/workshops}">Workshops</a>
+                        <a th:href="@{/bookings}">My bookings</a>
+                    </span>
+
+                    <!-- Admin -->
+                    <span sec:authorize="hasRole('ADMIN')">
+                        <a th:href="@{/admin/workshops}">Manage workshops</a>
+                    </span>
+
+                    <!-- Authenticated user's full name + POST logout -->
+                    <span sec:authorize="isAuthenticated()" style="display:inline-flex; gap:10px; align-items:center;">
+                        <span th:text="${#authentication.principal.fullName}">User</span>
+                        <form th:action="@{/logout}" method="post" style="display:inline;">
+                            <button type="submit">Log out</button>
+                        </form>
+                    </span>
+                </div>
+            </nav>
+
+            <div th:if="${successMessage}" style="padding:8px; border:1px solid green; margin-bottom:12px;" th:text="${successMessage}"></div>
+            <div th:if="${errorMessage}" style="padding:8px; border:1px solid red; margin-bottom:12px;" th:text="${errorMessage}"></div>
+        </header>
+
+        <footer th:fragment="footer" style="margin-top:40px; padding-top:12px; border-top:1px solid #ccc; font-size:0.9em;">
+            Campus Workshop Booking System
+        </footer>
+    </body>
+</html>

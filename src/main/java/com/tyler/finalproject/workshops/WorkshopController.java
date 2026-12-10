@@ -1,4 +1,4 @@
-package com.tyler.finalproject;
+package com.tyler.finalproject.workshops;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

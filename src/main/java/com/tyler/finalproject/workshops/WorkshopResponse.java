@@ -1,4 +1,4 @@
-package com.tyler.finalproject;
+package com.tyler.finalproject.workshops;
 
 public record WorkshopResponse(Long id, String title, String category, String presenter, int durationMinutes, int capacity) {
 	public static WorkshopResponse from (Workshop workshop) {

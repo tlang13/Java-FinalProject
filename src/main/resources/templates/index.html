@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragments/layout :: head('Campus Workshops')}"></head>
+    <body>
+        <header th:replace="~{fragments/layout :: header}"></header>
+        <main>
+            <h1>Campus Workshops</h1>
+            <p>Book seats in career, technical, and student-development workshops.</p>
+            <p>
+                <a th:href="@{/login}">Log in</a> |
+                <a th:href="@{/signup}">Create a student account</a>
+            </p>
+        </main>
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </body>
+</html>
