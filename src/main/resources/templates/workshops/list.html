@@ -1,31 +1,36 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
     <head th:replace="~{fragments/layout :: head('Upcoming workshops')}">
         <meta charset="UTF-8">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
         <link rel="stylesheet" th:href="@{/css/style.css}">
+        <title></title>
     </head>
     <body>
         <header th:replace="~{fragments/layout :: header}"></header>
         <main class="container mt-4">
             <div class="workshop-card">
             <h1>Upcoming workshops</h1>
-            <form th:action="@{/workshops}" method="get" style="display:flex; gap:10px; align-items:end; margin-bottom:16px;">
-                <div>
-                    <label for="category">Category</label><br>
-                    <input id="category" type="text" name="category" th:value="${category}">
-                </div>
-                <div>
-                    <label for="title">Title contains</label><br>
-                    <input id="title" type="text" name="title" th:value="${title}">
-                </div>
-                <div>
-                    <label for="presenter">Presenter</label><br>
-                    <input id="presenter" type="text" name="presenter" th:value="${presenter}">
-                </div>
-                <button class="btn-primary" type="submit">Filter</button>
-                <a class="btn btn-primary nav-button" th:href="@{/workshops}">Clear</a>
+                <div class="circle-form-flat">
+                <form th:action="@{/workshops}" method="get">
+
+                     <div>
+                        <label for="category">Category</label><br>
+                        <input id="category" type="text" name="category" th:value="${category}">
+                    </div>
+                    <div>
+                        <label for="title">Title contains</label><br>
+                        <input id="title" type="text" name="title" th:value="${title}">
+                    </div>
+                    <div>
+                        <label for="presenter">Presenter</label><br>
+                        <input id="presenter" class= type="text" name="presenter" th:value="${presenter}">
+                    </div>
+                    <button class="btn btn-primary nav-button" type="submit">Filter</button>
+                    <a  class="btn btn-primary nav-button" th:href="@{/workshops}" style="margin-top: 1rem">Clear</a>
+
             </form>
+                </div>
             <p th:if="${#lists.isEmpty(workshops) and hasFilters}">No workshops match your filters.</p>
             <p th:if="${#lists.isEmpty(workshops) and !hasFilters}">No upcoming workshops.</p>
             <div class="table-responsive">

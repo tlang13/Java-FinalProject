@@ -87,6 +87,7 @@ h1, h2, h3 {
     border-radius: 20px;
     overflow: hidden;
     box-shadow: var(--shadow);
+    padding-left: 2rem;
 }
 
 .table thead {
@@ -105,6 +106,10 @@ h1, h2, h3 {
 }
 .table tbody tr:hover {
     background: rgba(76, 175, 80, 0.08);
+}
+
+.actions-column {
+    background-color: white !important;
 }
 
 .btn-primary {
@@ -141,11 +146,7 @@ footer {
 
 }
 
-.workshop-grid {
-    display: grid;
-    gap: 2rem;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
+
 
 .workshop-card {
     background: white;
@@ -172,34 +173,12 @@ footer {
     opacity: 0.08;
 }
 
-.workshop-category {
-    display: inline-block;
-    padding: 0.4rem 1rem;
-    border-radius: 25px;
-    background: rgba(76, 175, 80, 0.1);
-    color: var(--primary);
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-}
-
 .workshop-card h3 {
     margin-bottom: 0.75rem;
     color: var(--text);
     font-weight: 600;
 }
-.workshop-presenter {
-    color: #666;
-    margin-bottom: 1.25rem;
-    font-size: 0.95rem;
-}
-.workshop-info {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 1.5rem;
-    font-size: 0.9rem;
-    color: #777;
-}
+
 
 /* Minimalist Circle Form */
 .circle-form {
@@ -281,3 +260,32 @@ footer {
     transform: scale(1.02);
 }
 
+/* for the forms that need to be in a row instead of stacked */
+.circle-form-flat {
+    width: 100%;
+}
+
+.circle-form-flat form {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.circle-form-flat input {
+    flex: 1;
+    min-width: 200px;
+
+    border: none;
+    background: #f8f9fa;
+    border-radius: 25px;
+    outline: none;
+}
+
+.circle-form-flat button {
+    width: auto;
+    margin-top: 1rem;
+
+}
